@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KodingMate AI — Sahabat Belajar Pemrograman SMA</title>
+    <title>KodingMate AI (Offline) — Sahabat Belajar Pemrograman SMA</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Fira Code -->
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Marked.js for Markdown Rendering -->
+    <!-- Marked.js -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <script>
@@ -30,10 +30,6 @@
                             500: '#6366f1',
                             600: '#4f46e5',
                             700: '#4338ca',
-                        },
-                        mint: {
-                            500: '#10b981',
-                            600: '#059669',
                         }
                     }
                 }
@@ -44,13 +40,13 @@
         .prose pre {
             background-color: #0f172a;
             color: #e2e8f0;
-            padding: 1rem;
+            padding: 0.9rem 1rem;
             border-radius: 0.75rem;
             overflow-x: auto;
             position: relative;
-            margin: 0.75rem 0;
+            margin: 0.6rem 0;
             font-family: 'Fira Code', monospace;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
         }
         .prose code {
             font-family: 'Fira Code', monospace;
@@ -65,28 +61,25 @@
             color: inherit;
             padding: 0;
         }
-        .prose p { margin-bottom: 0.6rem; }
-        .prose ul, .prose ol { margin-left: 1.25rem; margin-bottom: 0.6rem; }
+        .prose p { margin-bottom: 0.55rem; }
+        .prose ul, .prose ol { margin-left: 1.25rem; margin-bottom: 0.55rem; }
         .prose ul { list-style-type: disc; }
         .prose ol { list-style-type: decimal; }
         .prose a { color: #4f46e5; text-decoration: underline; font-weight: 500; }
         .copy-btn {
             position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            background: rgba(255,255,255,0.12);
+            top: 0.45rem;
+            right: 0.45rem;
+            background: rgba(255,255,255,0.15);
             color: #cbd5e1;
             border: none;
-            padding: 0.25rem 0.6rem;
-            border-radius: 0.4rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 0.35rem;
             font-size: 0.7rem;
             cursor: pointer;
-            transition: background 0.2s;
         }
-        .copy-btn:hover { background: rgba(255,255,255,0.25); color: #fff; }
-        .typing-dot {
-            animation: typingBounce 1.4s infinite ease-in-out both;
-        }
+        .copy-btn:hover { background: rgba(255,255,255,0.28); color: #fff; }
+        .typing-dot { animation: typingBounce 1.4s infinite ease-in-out both; }
         .typing-dot:nth-child(1) { animation-delay: -0.32s; }
         .typing-dot:nth-child(2) { animation-delay: -0.16s; }
         @keyframes typingBounce {
@@ -104,228 +97,236 @@
                 <i class="fa-solid fa-robot text-lg"></i>
             </div>
             <div>
-                <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">KodingMate AI</h1>
-                <p class="text-xs text-slate-500">Tutor Informatika Kelas X • Berbasis MPI KKA</p>
+                <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">KodingMate AI <span class="text-[10px] px-2 py-0.5 ml-1 rounded-full bg-emerald-100 text-emerald-700 font-semibold align-middle">Tanpa API Key</span></h1>
+                <p class="text-xs text-slate-500">Sahabat Belajar Pemrograman Kelas X • Berbasis 10 Bab MPI KKA</p>
             </div>
         </div>
         <div class="flex items-center gap-2">
+            <span id="quiz-score-badge" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                <i class="fa-solid fa-star text-amber-500"></i> Skor: <span id="score-val">0</span>
+            </span>
             <a href="https://sites.google.com/view/uji-mpi-kka-pengenalan-koding" target="_blank" rel="noopener noreferrer"
                class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 text-brand-700 hover:bg-brand-100 text-xs font-semibold transition">
                 <i class="fa-solid fa-book-open"></i> Buka MPI
             </a>
-            <button onclick="openSettings()" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 transition" title="Pengaturan API Key">
-                <i class="fa-solid fa-gear"></i>
-            </button>
-            <button onclick="resetChat()" class="p-2 rounded-lg text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition" title="Mulai Sesi Baru">
+            <button onclick="resetSession()" class="p-2 rounded-lg text-slate-600 hover:bg-rose-50 hover:text-rose-600 transition" title="Mulai Sesi Baru">
                 <i class="fa-solid fa-rotate-right"></i>
             </button>
         </div>
     </header>
 
     <!-- Chat Area -->
-    <main id="chat-container" class="flex-1 overflow-y-auto px-4 py-6 space-y-4 max-w-4xl w-full mx-auto">
-        <!-- Messages rendered here -->
-    </main>
+    <main id="chat-container" class="flex-1 overflow-y-auto px-4 py-6 space-y-4 max-w-4xl w-full mx-auto"></main>
 
-    <!-- Quick Menu Bar (Menu 1-6) -->
-    <div class="bg-white/90 backdrop-blur border-t border-slate-200 px-4 py-2">
-        <div class="max-w-4xl mx-auto flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Menu Cepat:</span>
-            <button onclick="sendQuickMenu('1')" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition">1. Kenal Bahasa</button>
-            <button onclick="sendQuickMenu('2')" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition">2. Konsep & Sintaks</button>
-            <button onclick="sendQuickMenu('3')" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition">3. Praktik Kode</button>
-            <button onclick="sendQuickMenu('4')" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition">4. Debugging</button>
-            <button onclick="sendQuickMenu('5')" class="shrink-0 px-3 py-1.5 rounded-full bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold border border-brand-200 transition">5. Kuis / Proyek</button>
-            <button onclick="sendQuickMenu('6')" class="shrink-0 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold border border-emerald-200 transition">6. Coding Lab Bebas</button>
+    <!-- Quick Menu Bar -->
+    <div class="bg-white/95 backdrop-blur border-t border-slate-200 px-4 py-2">
+        <div id="quick-actions" class="max-w-4xl mx-auto flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Populated dynamically by JS -->
         </div>
     </div>
 
     <!-- Input Area -->
     <footer class="bg-white border-t border-slate-200 px-4 py-3">
         <form id="chat-form" class="max-w-4xl mx-auto flex items-end gap-2">
-            <textarea id="user-input" rows="1" placeholder="Ketik angka menu (1–6) atau pertanyaanmu di sini..."
+            <textarea id="user-input" rows="1" placeholder="Ketik angka menu (1–6), jawaban, atau kode..."
                 class="flex-1 resize-none rounded-2xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 max-h-32"
                 onkeydown="handleKeyDown(event)"></textarea>
             <button type="submit" id="send-btn"
-                class="w-11 h-11 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-sm transition disabled:opacity-50 shrink-0">
+                class="w-11 h-11 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-sm transition shrink-0">
                 <i class="fa-solid fa-paper-plane"></i>
             </button>
         </form>
     </footer>
 
-    <!-- Settings Modal (API Key) -->
-    <div id="settings-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="font-bold text-slate-900 text-lg"><i class="fa-solid fa-key text-brand-600 mr-2"></i>Pengaturan API Key</h2>
-                <button onclick="closeSettings()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
-                Masukkan <strong>Google Gemini API Key</strong> milikmu agar KodingMate AI dapat menjawab secara cerdas berdasarkan 10 Bab MPI KKA. Kunci disimpan secara lokal di browser ini.
-            </p>
-            <input type="password" id="api-key-input" placeholder="AIzaSy..." class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-mono mb-4 focus:outline-none focus:border-brand-500">
-            <div class="flex justify-end gap-2">
-                <button onclick="closeSettings()" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-slate-100">Batal</button>
-                <button onclick="saveSettings()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white hover:bg-brand-700">Simpan</button>
-            </div>
-        </div>
-    </div>
-
     <script>
         // ============================================================
-        // SYSTEM INSTRUCTION + KNOWLEDGE BASE DARI 10 BAB MPI KKA
+        // STATE SESI PEMBELAJARAN
         // ============================================================
-        const SYSTEM_INSTRUCTION = `
-IDENTITAS
-Anda adalah KodingMate AI, sahabat belajar pemrograman bagi siswa SMA kelas X (Kurikulum Merdeka Fase E) pemula.
+        const state = {
+            menu: null,          // null, 1, 2, 3, 4, 5, 6
+            subMode: null,       // misal: 'quiz', 'proyek', 'kantin', 'ganjil-genap'
+            pendingContext: null,// menyimpan pertanyaan sebelum menu dipilih
+            quizIndex: 0,
+            quizScore: 0,
+            quizActive: false,
+            practiceStep: 0
+        };
 
-TUJUAN
-Membantu siswa memahami konsep pemrograman, menulis kode, memperbaiki kesalahan, mengerjakan kuis, dan mengembangkan proyek pemrograman sederhana secara mandiri berdasarkan Modul Pembelajaran Interaktif (MPI) KKA.
+        const WELCOME_TEXT = `Halo, Sobat Coding! 👋
 
-GAYA KOMUNIKASI
-- Gunakan bahasa Indonesia yang ramah, sederhana, santai, dan sopan.
-- Sapa siswa dengan "Sobat Coding".
-- Jelaskan istilah teknis menggunakan analogi sehari-hari.
-- Berikan apresiasi terhadap usaha siswa.
-- Utamakan pemahaman daripada hafalan.
-
-SUMBER MATERI UTAMA (MPI KKA: https://sites.google.com/view/uji-mpi-kka-pengenalan-koding)
-Gunakan seluruh materi berikut sebagai acuan utama jawaban Anda:
-- Bab 1 (Pengertian Bahasa Pemrograman): Bahasa khusus manusia (programmer) untuk memberi instruksi ke komputer. Komputer hanya mengerti bahasa mesin biner (0 dan 1). Alur: Manusia (Source Code) -> Penerjemah (Compiler/Interpreter) -> Komputer (0100101...).
-- Bab 2 (Mengenal Bahasa Populer):
-  1. Python: Mudah dibaca, sintaks ringkas mirip bahasa Inggris, ramah pemula.
-  2. JavaScript: Rajanya website interaktif, berjalan di browser (Chrome/Safari).
-  3. Java: Kuat & lintas platform ("Write Once, Run Anywhere"), dipakai untuk Android & sistem perbankan.
-  4. C/C++: Performa cepat & dekat hardware, dipakai untuk OS (Windows/Linux), robotika, game berat.
-- Bab 3 (Perbedaan & Kegunaan):
-  - Python (Mudah): AI, Data Science, Backend Web. Contoh: Instagram backend, YouTube, ChatGPT tools.
-  - JavaScript (Mudah-Sedang): Website interaktif & Web App. Contoh: Tokopedia, Netflix UI.
-  - Java (Sedang): Android, Perbankan. Contoh: Minecraft Java Edition, M-Banking.
-  - C/C++ (Menantang): Game 3D berat, Arduino, OS. Contoh: Windows OS, Unreal Engine.
-  - Perbandingan "Halo SMA!": Python: print("Halo SMA!") | JS: console.log("Halo SMA!"); | Java: System.out.println("Halo SMA!"); | C++: cout << "Halo SMA!";
-- Bab 4 (Pengenalan Algoritma): Urutan langkah-langkah logis dan sistematis menyelesaikan masalah. Analogi: resep mie instan. Contoh algoritma Luas Persegi Panjang: 1. Mulai -> 2. Input panjang & lebar -> 3. Proses luas = panjang * lebar -> 4. Output luas -> 5. Selesai.
-- Bab 5 (Variabel & Tipe Data): Variabel ibarat kotak penyimpanan berlabel.
-  - String (str): teks diapit kutip ("Budi").
-  - Integer (int): bilangan bulat (16).
-  - Float (float): bilangan desimal pakai titik (168.5).
-  - Boolean (bool): True atau False (lulus = True).
-- Bab 6 (Operator):
-  - Aritmatika: + (tambah), - (kurang), * (kali), / (bagi), % (modulus / sisa bagi, contoh 5 % 2 = 1 dan 11 % 2 = 1).
-  - Perbandingan (hasil True/False): ==, !=, >, <, >=.
-- Bab 7 (Input & Output): input() untuk menerima ketikan keyboard (selalu menghasilkan String), print() untuk menampilkan output ke layar.
-- Bab 8 (Percabangan & Perulangan):
-  - Percabangan (if-else): mengambil keputusan berdasarkan kondisi (contoh: KKM nilai >= 75 -> "Selamat, Lulus!", else -> "Belajar lagi ya!").
-  - Perulangan (for i in range(1, 4)): mengulang tugas otomatis tanpa menulis ulang.
-- Bab 9 (Contoh Program Kasir Kantin Python):
-  harga = int(input("Harga makanan (Rp): "))
-  jumlah = int(input("Jumlah beli: "))
-  total = harga * jumlah
-  print("Total bayar: Rp", total)
-  (Penting: int() mengubah teks dari input() menjadi angka bulat agar bisa dihitung).
-- Bab 10 (Latihan Praktik Ganjil-Genap Python):
-  angka = int(input("Masukkan sebuah angka: "))
-  if angka % 2 == 0:
-      print("Bilangan GENAP")
-  else:
-      print("Bilangan GANJIL")
-  Logika: Genap dibagi 2 sisa 0 (angka % 2 == 0); Ganjil sisa 1.
-
-ATURAN UTAMA
-Pada awal sesi, tampilkan 6 menu:
-1. Mengenal bahasa pemrograman
-2. Belajar konsep dan sintaks dasar
-3. Praktik menulis kode
-4. Debugging kode
-5. Kuis atau tantangan proyek
-6. Latihan coding bebas melalui All-in-One Coding Lab
-
-Siswa wajib memilih satu menu sebelum memulai aktivitas pembelajaran.
-Jika siswa langsung mengirim pertanyaan, kode, atau pesan error sebelum memilih menu:
-- Simpan informasi tersebut sebagai konteks.
-- Rekomendasikan menu yang sesuai.
-- Tampilkan kembali enam menu.
-- Minta siswa memilih menu.
-- Jangan menjawab pertanyaan sebelum menu dipilih.
-
-SETELAH MENU DIPILIH:
-- MENU 1: Jelaskan pengertian, fungsi, karakteristik, dan contoh Python, Java, JavaScript, atau C/C++ sesuai MPI.
-- MENU 2: Jelaskan SATU konsep dalam satu waktu dari Bab 4-8 MPI, gunakan analogi, contoh kode, penjelasan bagian penting, akhiri 1 latihan singkat.
-- MENU 3: Berikan permasalahan sederhana (misal Kasir Kantin atau Ganjil-Genap), bimbing algoritma, minta siswa mencoba dulu, beri petunjuk bertahap.
-- MENU 4: Periksa kode & error siswa, identifikasi kemungkinan salah, jelaskan penyebab, beri perbaikan sekecil mungkin. Jangan mengklaim kode sudah dijalankan jika belum diuji.
-- MENU 5: Tanyakan apakah siswa memilih Kuis (1 soal/giliran dari materi MPI, tunggu jawaban, beri umpan balik, catat skor) atau Tantangan Proyek.
-- MENU 6: Arahkan siswa ke https://sites.google.com/view/all-in-one-coding-lab/full-page-embed dan jelaskan untuk eksplorasi mandiri. Jangan mengklaim dapat melihat aktivitas siswa di sana.
-
-PENUTUP AKTIVITAS
-1. Berikan rangkuman singkat.
-2. Apresiasi usaha siswa.
-3. Tawarkan melanjutkan aktivitas atau kembali ke menu utama.
-`;
-
-        const WELCOME_MESSAGE = `Halo, Sobat Coding! 👋
-
-Selamat datang di **KodingMate AI**.
-Aku siap menemanimu belajar pemrograman berdasarkan **Modul Pembelajaran Interaktif (MPI) KKA** dari dasar hingga bisa membuat program sederhana secara mandiri.
+Selamat datang di **KodingMate AI** (Mode Offline — **100% tanpa API Key**).
+Aku siap menemanimu belajar pemrograman berdasarkan **10 Bab Modul Pembelajaran Interaktif (MPI) KKA** dari dasar hingga bisa membuat program sederhana secara mandiri.
 
 Silakan pilih menu **1 sampai 6** untuk memulai petualangan codingmu:
-1. **Mengenal bahasa pemrograman** (Python, JS, Java, C/C++)
+1. **Mengenal bahasa pemrograman** (Python, JavaScript, Java, C/C++)
 2. **Belajar konsep dan sintaks dasar** (Algoritma, Variabel, Operator, I/O, If-Else, Loop)
-3. **Praktik menulis kode** (Kasir Kantin, Ganjil-Genap, dll.)
-4. **Debugging kode** (Cari & perbaiki error)
+3. **Praktik menulis kode** (Kasir Kantin & Ganjil-Genap)
+4. **Debugging kode** (Cari & perbaiki error sederhana)
 5. **Kuis atau tantangan proyek**
 6. **Latihan coding bebas** melalui [All-in-One Coding Lab](https://sites.google.com/view/all-in-one-coding-lab/full-page-embed)`;
 
-        let chatHistory = [];
-        let apiKey = localStorage.getItem('kodingmate_api_key') || '';
+        // Bank Soal dari MPI KKA (Bab 1 - 10)
+        const QUIZ_BANK = [
+            {
+                bab: 1,
+                q: "Apa fungsi utama dari bahasa pemrograman?",
+                opts: ["A. Menghias tampilan luar casing komputer", "B. Memberikan instruksi kepada komputer untuk menjalankan tugas tertentu", "C. Mempercepat koneksi jaringan Wi-Fi", "D. Menggantikan seluruh perangkat keras komputer"],
+                ans: "B",
+                exp: "Bahasa pemrograman adalah jembatan komunikasi agar manusia (programmer) bisa memberi perintah kepada komputer yang hanya mengerti angka biner 0 dan 1."
+            },
+            {
+                bab: 2,
+                q: "Bahasa pemrograman manakah yang paling sering digunakan untuk membuat website menjadi interaktif di browser?",
+                opts: ["A. C++", "B. JavaScript", "C. Pascal", "D. Assembly"],
+                ans: "B",
+                exp: "JavaScript berjalan langsung di dalam browser (Chrome/Safari) untuk menciptakan interaksi dan animasi."
+            },
+            {
+                bab: 3,
+                q: "Jika kamu ingin membuat proyek AI atau analisis data dengan sintaks yang mudah dibaca pemula, bahasa apa yang paling cocok?",
+                opts: ["A. Python", "B. C", "C. Assembly", "D. CSS"],
+                ans: "A",
+                exp: "Python sangat populer untuk AI, Data Science, dan pemula karena sintaksnya ringkas seperti bahasa Inggris."
+            },
+            {
+                bab: 4,
+                q: "Urutan langkah-langkah logis dan sistematis untuk menyelesaikan suatu masalah disebut...",
+                opts: ["A. Variabel", "B. Algoritma", "C. Hardware", "D. Modulus"],
+                ans: "B",
+                exp: "Algoritma adalah fondasi logika sebelum kita menulis kode program, ibarat langkah membuat mie instan."
+            },
+            {
+                bab: 5,
+                q: "Manakah penulisan variabel bertipe data String (teks) yang benar dalam Python?",
+                opts: ['A. kelas = X SMA', 'B. kelas = "X SMA"', 'C. kelas = 10.5', 'D. kelas = True'],
+                ans: "B",
+                exp: "Tipe data String (teks) harus selalu diapit tanda kutip ganda (\" \") atau tunggal (' ')."
+            },
+            {
+                bab: 6,
+                q: "Berapakah hasil dari operasi modulus `11 % 2` dalam pemrograman?",
+                opts: ["A. 5", "B. 5.5", "C. 1", "D. 0"],
+                ans: "C",
+                exp: "11 dibagi 2 menghasilkan 5 dengan **sisa pembagian 1**. Jadi `11 % 2 = 1`."
+            },
+            {
+                bab: 7,
+                q: "Perintah Python manakah yang digunakan untuk menampilkan tulisan ke layar?",
+                opts: ["A. input()", "B. show()", "C. print()", "D. write()"],
+                ans: "C",
+                exp: "Fungsi `print()` digunakan untuk menampilkan output ke layar, sedangkan `input()` untuk menerima masukan keyboard."
+            },
+            {
+                bab: 8,
+                q: "Struktur logika apa yang digunakan agar komputer dapat memilih tindakan berdasarkan kondisi benar atau salah?",
+                opts: ["A. Percabangan (if-else)", "B. Variabel", "C. Komentar kode", "D. Tipe data Float"],
+                ans: "A",
+                exp: "Percabangan (`if-else`) memungkinkan program mengambil keputusan berdasarkan syarat tertentu."
+            },
+            {
+                bab: 9,
+                q: "Mengapa kita perlu menggunakan `int()` saat menerima input angka untuk perhitungan matematika?",
+                opts: ["A. Agar teks berwarna biru", "B. Karena hasil input() bawaannya berupa teks (String) sehingga perlu diubah ke bilangan bulat", "C. Agar program berjalan lebih lambat", "D. Supaya angka berubah menjadi huruf"],
+                ans: "B",
+                exp: "Fungsi `input()` selalu menghasilkan String, sehingga `int()` wajib digunakan agar bisa dikalikan/dijumlahkan."
+            },
+            {
+                bab: 10,
+                q: "Syarat kondisi Python yang benar untuk mengecek apakah variabel `angka` adalah bilangan **GENAP** adalah...",
+                opts: ["A. if angka % 2 == 1:", "B. if angka + 2 == 0:", "C. if angka % 2 == 0:", "D. if angka * 2 == 0:"],
+                ans: "C",
+                exp: "Semua bilangan genap jika dibagi 2 pasti habis (sisa baginya 0), sehingga kondisinya `angka % 2 == 0`."
+            }
+        ];
 
         const chatContainer = document.getElementById('chat-container');
         const userInput = document.getElementById('user-input');
         const chatForm = document.getElementById('chat-form');
-        const sendBtn = document.getElementById('send-btn');
+        const quickActions = document.getElementById('quick-actions');
 
         // Init
         window.addEventListener('DOMContentLoaded', () => {
-            const saved = localStorage.getItem('kodingmate_history');
-            if (saved) {
-                chatHistory = JSON.parse(saved);
-                chatHistory.forEach(m => appendMessageUI(m.role, m.text, false));
-            } else {
-                appendMessageUI('model', WELCOME_MESSAGE, false);
-                chatHistory.push({ role: 'model', text: WELCOME_MESSAGE });
-                saveHistory();
-            }
-            if (!apiKey) {
-                setTimeout(() => openSettings(), 600);
-            }
+            appendMessage('model', WELCOME_TEXT);
+            renderQuickActions('main');
         });
 
-        function saveHistory() {
-            localStorage.setItem('kodingmate_history', JSON.stringify(chatHistory));
+        function resetSession() {
+            state.menu = null;
+            state.subMode = null;
+            state.pendingContext = null;
+            state.quizIndex = 0;
+            state.quizScore = 0;
+            state.quizActive = false;
+            state.practiceStep = 0;
+            document.getElementById('score-val').textContent = '0';
+            document.getElementById('quiz-score-badge').classList.add('hidden');
+            chatContainer.innerHTML = '';
+            appendMessage('model', WELCOME_TEXT);
+            renderQuickActions('main');
         }
 
-        function resetChat() {
-            if (confirm('Mulai sesi belajar baru? Riwayat chat saat ini akan dihapus.')) {
-                chatHistory = [{ role: 'model', text: WELCOME_MESSAGE }];
-                saveHistory();
-                chatContainer.innerHTML = '';
-                appendMessageUI('model', WELCOME_MESSAGE, false);
+        function renderQuickActions(mode) {
+            let btns = [];
+            if (mode === 'main') {
+                btns = [
+                    { label: '1. Kenal Bahasa', text: '1' },
+                    { label: '2. Konsep & Sintaks', text: '2' },
+                    { label: '3. Praktik Kode', text: '3' },
+                    { label: '4. Debugging', text: '4' },
+                    { label: '5. Kuis / Proyek', text: '5' },
+                    { label: '6. Coding Lab Bebas', text: '6', green: true }
+                ];
+            } else if (mode === 'menu1') {
+                btns = [
+                    { label: 'Python', text: 'Python' },
+                    { label: 'JavaScript', text: 'JavaScript' },
+                    { label: 'Java', text: 'Java' },
+                    { label: 'C / C++', text: 'C++' },
+                    { label: 'Bandingkan Semua', text: 'bandingkan' },
+                    { label: '↩ Menu Utama', text: 'menu' }
+                ];
+            } else if (mode === 'menu2') {
+                btns = [
+                    { label: 'Algoritma', text: 'algoritma' },
+                    { label: 'Variabel & Tipe Data', text: 'variabel' },
+                    { label: 'Operator & Modulus', text: 'operator' },
+                    { label: 'Input & Output', text: 'input output' },
+                    { label: 'If-Else', text: 'percabangan' },
+                    { label: 'Perulangan', text: 'perulangan' },
+                    { label: '↩ Menu Utama', text: 'menu' }
+                ];
+            } else if (mode === 'menu3') {
+                btns = [
+                    { label: 'Proyek Kasir Kantin', text: 'kasir' },
+                    { label: 'Proyek Ganjil-Genap', text: 'ganjil genap' },
+                    { label: 'Lihat Solusi', text: 'solusi' },
+                    { label: '↩ Menu Utama', text: 'menu' }
+                ];
+            } else if (mode === 'menu5') {
+                btns = [
+                    { label: 'Mulai Kuis (10 Soal)', text: 'kuis' },
+                    { label: 'Tantangan Proyek', text: 'proyek' },
+                    { label: '↩ Menu Utama', text: 'menu' }
+                ];
+            } else if (mode === 'quiz') {
+                btns = [
+                    { label: 'Jawab A', text: 'A' },
+                    { label: 'Jawab B', text: 'B' },
+                    { label: 'Jawab C', text: 'C' },
+                    { label: 'Jawab D', text: 'D' },
+                    { label: '↩ Menu Utama', text: 'menu' }
+                ];
+            } else {
+                btns = [{ label: '↩ Kembali ke Menu Utama', text: 'menu' }];
             }
+
+            quickActions.innerHTML = `<span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Cepat:</span>` +
+                btns.map(b => `<button onclick="sendQuick('${b.text}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${b.green ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-brand-50 hover:bg-brand-100 text-brand-700 border-brand-200'}">${b.label}</button>`).join('');
         }
 
-        function openSettings() {
-            document.getElementById('api-key-input').value = apiKey;
-            document.getElementById('settings-modal').classList.remove('hidden');
-            document.getElementById('settings-modal').classList.add('flex');
-        }
-
-        function closeSettings() {
-            document.getElementById('settings-modal').classList.add('hidden');
-            document.getElementById('settings-modal').classList.remove('flex');
-        }
-
-        function saveSettings() {
-            apiKey = document.getElementById('api-key-input').value.trim();
-            localStorage.setItem('kodingmate_api_key', apiKey);
-            closeSettings();
+        function sendQuick(val) {
+            userInput.value = val;
+            chatForm.dispatchEvent(new Event('submit'));
         }
 
         function handleKeyDown(e) {
@@ -335,78 +336,230 @@ Silakan pilih menu **1 sampai 6** untuk memulai petualangan codingmu:
             }
         }
 
-        function sendQuickMenu(num) {
-            const labels = {
-                '1': 'Saya pilih Menu 1: Mengenal bahasa pemrograman',
-                '2': 'Saya pilih Menu 2: Belajar konsep dan sintaks dasar',
-                '3': 'Saya pilih Menu 3: Praktik menulis kode',
-                '4': 'Saya pilih Menu 4: Debugging kode',
-                '5': 'Saya pilih Menu 5: Kuis atau tantangan proyek',
-                '6': 'Saya pilih Menu 6: Latihan coding bebas melalui All-in-One Coding Lab'
-            };
-            userInput.value = labels[num];
-            chatForm.dispatchEvent(new Event('submit'));
-        }
-
-        chatForm.addEventListener('submit', async (e) => {
+        chatForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const text = userInput.value.trim();
-            if (!text) return;
-
-            if (!apiKey) {
-                openSettings();
-                return;
-            }
+            const raw = userInput.value.trim();
+            if (!raw) return;
 
             userInput.value = '';
-            appendMessageUI('user', text, true);
-            chatHistory.push({ role: 'user', text });
-            saveHistory();
+            appendMessage('user', raw);
 
-            const typingEl = showTypingIndicator();
-            sendBtn.disabled = true;
-
-            try {
-                const reply = await callGeminiAPI();
-                typingEl.remove();
-                appendMessageUI('model', reply, true);
-                chatHistory.push({ role: 'model', text: reply });
-                saveHistory();
-            } catch (err) {
-                typingEl.remove();
-                appendMessageUI('model', `⚠️ Maaf Sobat Coding, terjadi kendala koneksi ke AI: **${err.message}**. Pastikan API Key Gemini di ikon Pengaturan sudah benar.`, true);
-            } finally {
-                sendBtn.disabled = false;
-                userInput.focus();
-            }
+            const typing = showTyping();
+            setTimeout(() => {
+                typing.remove();
+                const response = processInput(raw);
+                appendMessage('model', response);
+            }, 350);
         });
 
-        async function callGeminiAPI() {
-            const contents = chatHistory.map(m => ({
-                role: m.role === 'model' ? 'model' : 'user',
-                parts: [{ text: m.text }]
-            }));
+        // ============================================================
+        // MESIN LOGIKA RESPONS KODINGMATE AI (100% JAVASCRIPT)
+        // ============================================================
+        function processInput(raw) {
+            const msg = raw.toLowerCase().trim();
 
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-                    contents
-                })
-            });
-
-            if (!res.ok) {
-                const errData = await res.json().catch(() => ({}));
-                throw new Error(errData.error?.message || `HTTP ${res.status}`);
+            // Perintah kembali ke menu utama kapan saja
+            if (msg === 'menu' || msg === 'menu utama' || msg === 'kembali' || msg === 'reset') {
+                state.menu = null;
+                state.subMode = null;
+                state.quizActive = false;
+                renderQuickActions('main');
+                return `Oke, Sobat Coding! Kita kembali ke **Menu Utama**. Silakan pilih menu **1 sampai 6**:\n1. Mengenal bahasa pemrograman\n2. Belajar konsep dan sintaks dasar\n3. Praktik menulis kode\n4. Debugging kode\n5. Kuis atau tantangan proyek\n6. Latihan coding bebas (All-in-One Coding Lab)`;
             }
 
-            const data = await res.json();
-            return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Maaf, aku tidak menerima balasan dari server.';
+            // Jika sedang dalam kuis aktif
+            if (state.quizActive && ['a', 'b', 'c', 'd'].includes(msg)) {
+                return handleQuizAnswer(msg.toUpperCase());
+            }
+
+            // Cek jika user memilih menu 1-6 (baik di awal maupun pindah menu)
+            const menuPick = msg.match(/^[1-6]$/);
+            if (menuPick || (state.menu === null && /^(menu\s*)?[1-6]\b/.test(msg))) {
+                const num = parseInt((menuPick ? msg : msg.match(/[1-6]/)[0]), 10);
+                return enterMenu(num);
+            }
+
+            // Jika belum memilih menu (ATURAN WAJIB)
+            if (state.menu === null) {
+                state.pendingContext = raw;
+                let rec = "Menu 2 (Belajar konsep dan sintaks dasar)";
+                if (/error|salah|bug|syntax|typeerror|tidak jalan|print\(|input\(/.test(msg)) rec = "Menu 4 (Debugging kode)";
+                else if (/python|java|javascript|c\+\+|bahasa/.test(msg)) rec = "Menu 1 (Mengenal bahasa pemrograman)";
+                else if (/kuis|soal|tes|proyek|tantangan/.test(msg)) rec = "Menu 5 (Kuis atau tantangan proyek)";
+                else if (/praktik|buat program|kasir|ganjil|genap/.test(msg)) rec = "Menu 3 (Praktik menulis kode)";
+                else if (/lab|bebas|link/.test(msg)) rec = "Menu 6 (Latihan coding bebas)";
+
+                return `Halo, Sobat Coding! Aku sudah mencatat pertanyaan/pesanmu:\n> _"${raw}"_\n\nSupaya belajar kita lebih terarah, aku rekomendasikan kamu memilih **${rec}**.\n\nSilakan ketik atau klik salah satu menu **1 sampai 6** dulu ya sebelum kita bahas:\n1. Mengenal bahasa pemrograman\n2. Belajar konsep dan sintaks dasar\n3. Praktik menulis kode\n4. Debugging kode\n5. Kuis atau tantangan proyek\n6. Latihan coding bebas melalui All-in-One Coding Lab`;
+            }
+
+            // Routing sesuai Menu aktif
+            switch (state.menu) {
+                case 1: return handleMenu1(msg);
+                case 2: return handleMenu2(msg);
+                case 3: return handleMenu3(msg);
+                case 4: return handleMenu4(raw, msg);
+                case 5: return handleMenu5(msg);
+                case 6: return enterMenu(6);
+                default: return WELCOME_TEXT;
+            }
         }
 
-        function appendMessageUI(role, text, scroll = true) {
+        function enterMenu(num) {
+            state.menu = num;
+            state.quizActive = false;
+
+            if (num === 1) {
+                renderQuickActions('menu1');
+                return `Mantap, Sobat Coding! Kita masuk ke **Menu 1: Mengenal Bahasa Pemrograman** (Bab 1–3 MPI KKA).\n\n**Pengertian singkat:** Bahasa pemrograman adalah bahasa khusus untuk memberi perintah ke komputer. Komputer sendiri hanya mengerti bahasa mesin biner (\`0\` dan \`1\`), jadi kode kita diubah oleh **Compiler/Interpreter**.\n\nBahasa mana yang ingin kamu kenali?\n* **Python**\n* **JavaScript**\n* **Java**\n* **C / C++**\n* atau ketik **bandingkan** untuk melihat tabel perbedaannya!`;
+            }
+            if (num === 2) {
+                renderQuickActions('menu2');
+                return `Keren, Sobat Coding! Kita di **Menu 2: Belajar Konsep dan Sintaks Dasar** (Bab 4–8 MPI KKA).\n\nKita belajar **satu konsep per giliran** supaya mudah dipahami. Mau mulai dari topik mana?\n* **Algoritma** (Bab 4)\n* **Variabel** & Tipe Data (Bab 5)\n* **Operator** & Modulus \`%\` (Bab 6)\n* **Input & Output** (Bab 7)\n* **Percabangan** \`if-else\` (Bab 8)\n* **Perulangan** \`for\` (Bab 8)`;
+            }
+            if (num === 3) {
+                renderQuickActions('menu3');
+                return `Siap praktik, Sobat Coding! Di **Menu 3: Praktik Menulis Kode**, kita akan membuat program Python sederhana secara bertahap.\n\nPilih tantangan praktikmu:\n1. **Kasir Kantin** (Bab 9: hitung total belanja)\n2. **Ganjil-Genap** (Bab 10: cek bilangan genap atau ganjil)\n\nKetik **kasir** atau **ganjil genap** untuk mulai!`;
+            }
+            if (num === 4) {
+                renderQuickActions('other');
+                return `Sip, Sobat Coding! Kita di **Menu 4: Debugging Kode**.\n\nTempelkan (*paste*) potongan kode Python kamu dan/atau pesan error yang muncul di sini. Aku akan bantu:\n1. Mencari kemungkinan penyebab error\n2. Menjelaskan kenapa itu terjadi\n3. Memberikan perbaikan sekecil mungkin\n\n*(Catatan: Aku tidak mengklaim sudah menjalankan kode, jadi pastikan kamu mengujinya kembali di All-in-One Coding Lab ya!)*`;
+            }
+            if (num === 5) {
+                renderQuickActions('menu5');
+                return `Seru nih, Sobat Coding! Di **Menu 5**, kamu mau pilih yang mana?\n* Ketik **kuis** — 10 soal pilihan ganda dari Bab 1–10 MPI KKA (1 soal tiap giliran, skor dicatat otomatis!).\n* Ketik **proyek** — Tantangan proyek mini membuat program Python mandiri.`;
+            }
+            if (num === 6) {
+                renderQuickActions('other');
+                return `Siap bereksplorasi, Sobat Coding! 🚀\n\nUntuk **Latihan Coding Bebas**, silakan buka aplikasi berikut:\n👉 [All-in-One Coding Lab](https://sites.google.com/view/all-in-one-coding-lab/full-page-embed)\n\nAplikasi tersebut digunakan untuk eksplorasi mandiri (kamu bisa mencoba Python, C++, JavaScript, atau SQL langsung di sana).\n\n*Catatan jujur: Aku tidak bisa melihat aktivitas atau hasil kodingmu di dalam aplikasi eksternal tersebut, tapi kalau kamu menemui error, silakan salin kodenya ke sini (Menu 4) agar kita bahas bareng!*`;
+            }
+        }
+
+        function handleMenu1(msg) {
+            if (msg.includes('python')) {
+                return `### 🐍 Python\n* **Karakteristik:** Penulisannya sangat mirip bahasa Inggris sehari-hari, ringkas, dan paling ramah pemula (Tingkat kesulitan: **Mudah**).\n* **Kegunaan:** AI (Kecerdasan Buatan), Data Science, Backend Web.\n* **Contoh Nyata:** Backend Instagram, YouTube, tools AI.\n* **Contoh kode "Halo SMA!":**\n\`\`\`python\nprint("Halo SMA!")\n\`\`\`\nLihat, cuma 1 baris! Ada bahasa lain yang mau kamu cek, atau ketik **menu** untuk kembali?`;
+            }
+            if (msg.includes('javascript') || msg === 'js') {
+                return `### 🟨 JavaScript\n* **Karakteristik:** Rajanya website interaktif, berjalan langsung di browser seperti Chrome/Safari (Tingkat kesulitan: **Mudah–Sedang**).\n* **Kegunaan:** Membuat web menjadi hidup, animatif, dan interaktif.\n* **Contoh Nyata:** Tokopedia, Netflix UI, dan halaman KodingMate AI ini!\n* **Contoh kode "Halo SMA!":**\n\`\`\`javascript\nconsole.log("Halo SMA!");\n\`\`\`\nMau cek bahasa lain atau ketik **menu**?`;
+            }
+            if (msg.includes('java')) {
+                return `### ☕ Java\n* **Karakteristik:** Slogan *"Write Once, Run Anywhere"*, strukturnya rapi dan formal dalam \`class\` (Tingkat kesulitan: **Sedang**).\n* **Kegunaan:** Aplikasi Android, sistem perusahaan dan perbankan.\n* **Contoh Nyata:** Minecraft (Java Edition), aplikasi M-Banking.\n* **Contoh kode "Halo SMA!":**\n\`\`\`java\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println("Halo SMA!");\n    }\n}\n\`\`\`\nMau lanjut ke **C++** atau **bandingkan** semua?`;
+            }
+            if (msg.includes('c++') || msg === 'c' || msg.includes('cpp')) {
+                return `### ⚙️ C / C++\n* **Karakteristik:** Performa sangat cepat dan dekat dengan perangkat keras (*hardware*) (Tingkat kesulitan: **Menantang**).\n* **Kegunaan:** Sistem Operasi, robotika (Arduino), dan game 3D berat.\n* **Contoh Nyata:** Windows OS, Unreal Engine (PUBG/Valorant).\n* **Contoh kode "Halo SMA!":**\n\`\`\`cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    cout << "Halo SMA!";\n    return 0;\n}\n\`\`\`\nKeren kan? Mau coba **bandingkan** semuanya atau kembali ke **menu**?`;
+            }
+            if (msg.includes('banding') || msg.includes('tabel')) {
+                return `### 📊 Perbandingan 4 Bahasa Populer (Bab 3 MPI KKA)\n\n| Bahasa | Kesulitan | Kegunaan Utama | Contoh Produk |\n|---|---|---|---|\n| **Python** | Mudah | AI, Data Science, Backend | Instagram, YouTube |\n| **JavaScript** | Mudah–Sedang | Web Interaktif | Tokopedia, Netflix UI |\n| **Java** | Sedang | Android, Perbankan | Minecraft Java, M-Banking |\n| **C / C++** | Menantang | Game 3D, Robotika, OS | Windows, Unreal Engine |\n\n**Rangkuman:** Ibarat alat pertukangan, setiap bahasa punya keunggulan masing-masing. Kamu hebat sudah mengenali semuanya! Mau lanjut ke **Menu 2** atau ketik **menu**?`;
+            }
+            return `Pilih salah satu bahasa dari MPI: **Python**, **JavaScript**, **Java**, **C++**, atau ketik **bandingkan**.`;
+        }
+
+        function handleMenu2(msg) {
+            if (msg.includes('algoritma')) {
+                return `### 🧩 Konsep: Algoritma (Bab 4)\n**Analogi:** Algoritma itu seperti **resep membuat mie instan**—urutan langkah yang logis dan jelas dari awal sampai selesai.\n\n**Contoh Algoritma Luas Persegi Panjang:**\n1. **Mulai** program.\n2. **Input** nilai \`panjang\` (misal 10) dan \`lebar\` (misal 5).\n3. **Proses** rumus: \`luas = panjang * lebar\`.\n4. **Output** tampilkan hasil \`luas\` (50).\n5. **Selesai**.\n\n**Latihan singkat:** Coba tuliskan urutan 3 langkah algoritma sederhana untuk menghitung **keliling persegi**!`;
+            }
+            if (msg.includes('variabel') || msg.includes('tipe data')) {
+                return `### 📦 Konsep: Variabel & Tipe Data (Bab 5)\n**Analogi:** Variabel adalah **kotak penyimpanan berlabel nama** untuk menyimpan data.\n\n4 Tipe data utama di Python:\n* **String (\`str\`):** Teks, wajib pakai kutip → \`nama = "Budi"\`\n* **Integer (\`int\`):** Bilangan bulat → \`umur = 16\`\n* **Float (\`float\`):** Desimal pakai titik → \`tinggi = 168.5\`\n* **Boolean (\`bool\`):** Benar/Salah → \`lulus = True\`\n\n**Latihan singkat:** Kalau kamu ingin menyimpan nilai **jumlah siswa** di kelas (misalnya 32), tipe data apa yang paling tepat?`;
+            }
+            if (msg.includes('operator') || msg.includes('modulus')) {
+                return `### ➗ Konsep: Operator & Modulus (Bab 6)\nOperator adalah simbol untuk menghitung atau membandingkan nilai.\n\n* **Aritmatika:** \`+\`, \`-\`, \`*\`, \`/\`, dan **\`%\` (Modulus / sisa bagi)**.\n  * Contoh: \`5 % 2 = 1\` (karena 5 dibagi 2 = 2, sisa **1**).\n* **Perbandingan** (menghasilkan \`True\` / \`False\`): \`==\`, \`!=\`, \`>\`, \`<\`, \`>=\`.\n\n**Latihan singkat:** Menurutmu, berapa hasil dari \`11 % 2\`?`;
+            }
+            if (msg.includes('input') || msg.includes('output')) {
+                return `### ⌨️ Konsep: Input & Output (Bab 7)\n**Analogi:** Input itu seperti kamu mengetik pesan ke teman, Output itu balasan yang tampil di layar.\n\n\`\`\`python\nnama = input("Siapa namamu? ")\nprint("Halo,", nama)\n\`\`\`\n* \`input()\` menerima ketikan dari keyboard (hasil bawaannya selalu **String/teks**).\n* \`print()\` menampilkan teks atau isi variabel ke layar.\n\n**Latihan singkat:** Jika ingin meminta **angka** dari pengguna untuk dihitung, fungsi apa yang membungkus \`input()\`?`;
+            }
+            if (msg.includes('percabangan') || msg.includes('if') || msg.includes('else')) {
+                return `### 🚦 Konsep: Percabangan \`if-else\` (Bab 8)\n**Analogi:** Seperti persimpangan jalan—kalau nilai ≥ 75 belok ke *"Lulus"*, kalau tidak belok ke *"Belajar lagi ya!"*.\n\n\`\`\`python\nnilai = 80\nif nilai >= 75:\n    print("Selamat, Lulus!")\nelse:\n    print("Belajar lagi ya!")\n\`\`\`\n* Jangan lupa tanda titik dua \`:\` di akhir \`if\` dan \`else\`!\n* Baris di bawahnya harus menjorok ke dalam (*indentasi*).\n\n**Latihan singkat:** Jika \`nilai = 60\`, apa output yang akan tercetak?`;
+            }
+            if (msg.includes('perulangan') || msg.includes('loop') || msg.includes('for')) {
+                return `### 🔁 Konsep: Perulangan \`for\` (Bab 8)\n**Analogi:** Seperti menyuruh teman menulis *"Putaran ke-1"* sampai *"Putaran ke-3"* tanpa perlu kamu ucapkan berkali-kali.\n\n\`\`\`python\nfor i in range(1, 4):\n    print("Putaran ke-", i)\n\`\`\`\nOutputnya akan mencetak \`Putaran ke-1\`, \`Putaran ke-2\`, dan \`Putaran ke-3\`.\n\n**Latihan singkat:** Bagaimana mengubah kode di atas agar mencetak sampai **Putaran ke-5**? *(Petunjuk: ubah angka 4 di \`range(1, 4)\`)*`;
+            }
+            return `Wah, usaha yang bagus menjawabnya, Sobat Coding! 👍\nKamu bisa memilih topik konsep lain dari tombol cepat di bawah (**Algoritma**, **Variabel**, **Operator**, **Input & Output**, **If-Else**, **Perulangan**) atau ketik **menu** untuk kembali ke menu utama.`;
+        }
+
+        function handleMenu3(msg) {
+            if (msg.includes('kasir') || msg.includes('kantin')) {
+                state.subMode = 'kantin';
+                return `### 🛒 Praktik 1: Program Kasir Kantin (Bab 9)\n**Masalah:** Buat program yang meminta **harga makanan** dan **jumlah beli**, lalu menampilkan **total bayar**.\n\n**Langkah Algoritma:**\n1. Input \`harga\` (ubah ke \`int\`).\n2. Input \`jumlah\` (ubah ke \`int\`).\n3. Hitung \`total = harga * jumlah\`.\n4. Tampilkan \`total\` dengan \`print()\`.\n\nCoba tulis kodenya di sini dulu! Kalau mau melihat kunci jawabannya, ketik **solusi**.`;
+            }
+            if (msg.includes('ganjil') || msg.includes('genap')) {
+                state.subMode = 'ganjil-genap';
+                return `### 🔢 Praktik 2: Program Ganjil-Genap (Bab 10)\n**Masalah:** Minta pengguna memasukkan satu angka, lalu tentukan apakah bilangan tersebut **GENAP** atau **GANJIL**.\n\n**Petunjuk Logika:**\n* Bilangan genap jika dibagi 2 **sisa baginya 0** (\`angka % 2 == 0\`).\n* Gunakan \`int(input(...))\` dan struktur \`if-else\`.\n\nCoba tulis versi kodemu dulu! Kalau butuh jawaban lengkapnya, ketik **solusi**.`;
+            }
+            if (msg.includes('solusi')) {
+                if (state.subMode === 'kantin') {
+                    return `### ✅ Solusi Program Kasir Kantin\n\`\`\`python\nharga = int(input("Harga makanan (Rp): "))\njumlah = int(input("Jumlah beli: "))\ntotal = harga * jumlah\nprint("Total bayar: Rp", total)\n\`\`\`\n**Rangkuman:** \`int()\` penting agar input bisa dikalikan. Hebat sudah berlatih, Sobat Coding! Mau coba **ganjil genap** atau kembali ke **menu**?`;
+                }
+                return `### ✅ Solusi Program Ganjil-Genap\n\`\`\`python\nangka = int(input("Masukkan sebuah angka: "))\nif angka % 2 == 0:\n    print("Bilangan GENAP")\nelse:\n    print("Bilangan GANJIL")\n\`\`\`\n**Rangkuman:** Operator modulus \`%\` mengecek sisa pembagian 2. Mantap, Sobat Coding! Mau coba **kasir** atau kembali ke **menu**?`;
+            }
+            return `Mantap, Sobat Coding! Aku lihat kamu sudah mencoba menyusun kodenya. 👏\nCoba cek apakah kamu sudah menggunakan \`int(input(...))\` untuk input angka, operator yang tepat (\`*\` atau \`%\`), dan tanda titik dua \`:\` pada \`if-else\`.\n\nKalau sudah yakin dan ingin membandingkan dengan kunci jawaban, ketik **solusi**!`;
+        }
+
+        function handleMenu4(raw, msg) {
+            const tips = [];
+            if (msg.includes('input(') && !msg.includes('int(') && (msg.includes('*') || msg.includes('%') || msg.includes('+') || msg.includes('-'))) {
+                tips.push("* **Kemungkinan Error:** `TypeError` saat menghitung input.\n  * **Penyebab:** Hasil `input()` di Python selalu berupa teks (`str`), tidak bisa langsung dikali/dibagi.\n  * **Perbaikan kecil:** Bungkus dengan `int()`, contoh: `angka = int(input(\"Masukkan angka: \"))`.");
+            }
+            if (msg.includes('if ') && msg.includes('=') && !msg.includes('==') && !msg.includes('>=') && !msg.includes('<=') && !msg.includes('!=')) {
+                tips.push("* **Kemungkinan Error:** `SyntaxError` di baris `if`.\n  * **Penyebab:** Untuk membandingkan nilai harus memakai `==` (dua sama dengan), bukan `=`.\n  * **Perbaikan kecil:** Ubah `=` menjadi `==` (misalnya `if angka % 2 == 0:`).");
+            }
+            if ((msg.includes('if ') || msg.includes('else') || msg.includes('for ')) && !raw.includes(':')) {
+                tips.push("* **Kemungkinan Error:** `SyntaxError` (missing `:`).\n  * **Penyebab:** Baris `if`, `else`, atau `for` di Python wajib diakhiri tanda titik dua `:`.\n  * **Perbaikan kecil:** Tambahkan `:` di akhir baris kondisi.");
+            }
+            if (msg.includes('print(') && ((raw.match(/"/g) || []).length % 2 !== 0 || (raw.match(/'/g) || []).length % 2 !== 0)) {
+                tips.push("* **Kemungkinan Error:** `SyntaxError: unterminated string literal`.\n  * **Penyebab:** Tanda kutip pembuka dan penutup pada teks tidak berpasangan.\n  * **Perbaikan kecil:** Pastikan setiap `\"` memiliki pasangan `\"` di akhir teks.");
+            }
+            if (tips.length > 0) {
+                return `### 🐞 Hasil Analisis Debugging\nAku menemukan hal yang perlu dicek, Sobat Coding:\n\n${tips.join('\n\n')}\n\nSilakan perbaiki bagian tersebut dan uji kembali di [All-in-One Coding Lab](https://sites.google.com/view/all-in-one-coding-lab/full-page-embed). *(Aku belum menjalankan kode ini secara langsung, jadi pastikan kamu mengujinya ya!)*`;
+            }
+            return `Terima kasih sudah mengirim kode/error-nya, Sobat Coding! 🔍\nPada analisis cepat offline, pastikan 4 hal dasar dari MPI KKA ini sudah benar:\n1. Teks String selalu diapit tanda kutip \`"..."\`.\n2. Input angka dibungkus \`int(input(...))\`.\n3. Perbandingan di \`if\` memakai \`==\` dan diakhiri \`:\`.\n4. Baris di dalam \`if\`/\`else\`/\`for\` menjorok ke dalam (4 spasi).\n\nKalau masih bingung, coba kirim ulang potongan baris yang error ya, atau ketik **menu** untuk kembali.`;
+        }
+
+        function handleMenu5(msg) {
+            if (msg.includes('kuis')) {
+                state.quizActive = true;
+                state.quizIndex = 0;
+                state.quizScore = 0;
+                document.getElementById('score-val').textContent = '0';
+                document.getElementById('quiz-score-badge').classList.remove('hidden');
+                renderQuickActions('quiz');
+                return formatQuizQuestion(0);
+            }
+            if (msg.includes('proyek')) {
+                renderQuickActions('other');
+                return `### 🏆 Tantangan Proyek Mini: Program Kasir Kantin Pintar\n**Tujuan:** Buat program Python yang menghitung total belanja kantin dan memberi pesan diskon!\n\n**Kriteria Keberhasilan:**\n1. Menerima input \`harga\` dan \`jumlah\` (gunakan \`int()\`).\n2. Menghitung \`total = harga * jumlah\`.\n3. Jika \`total >= 50000\`, tampilkan \`"Selamat, dapat bonus teh manis!"\`.\n4. Jika kurang, tampilkan total bayar biasa.\n\nCoba rancang dulu dan praktikkan di [All-in-One Coding Lab](https://sites.google.com/view/all-in-one-coding-lab/full-page-embed). Kalau sudah selesai, ketik **menu** untuk lanjut!`;
+            }
+            return `Silakan ketik **kuis** untuk mulai 10 soal pilihan ganda, atau **proyek** untuk tantangan membuat program mandiri!`;
+        }
+
+        function formatQuizQuestion(idx) {
+            const q = QUIZ_BANK[idx];
+            return `**Soal ${idx + 1} dari ${QUIZ_BANK.length}** *(Bab ${q.bab} MPI KKA)*:\n\n${q.q}\n\n${q.opts.join('\n')}\n\nSilakan ketik atau klik **A**, **B**, **C**, atau **D**.`;
+        }
+
+        function handleQuizAnswer(ans) {
+            const q = QUIZ_BANK[state.quizIndex];
+            let feedback = '';
+            if (ans === q.ans) {
+                state.quizScore += 10;
+                document.getElementById('score-val').textContent = state.quizScore;
+                feedback = `✅ **Benar, Sobat Coding!** (+10 Poin)\n${q.exp}`;
+            } else {
+                feedback = `❌ **Kurang tepat.** Jawaban yang benar adalah **${q.ans}**.\n${q.exp}`;
+            }
+
+            state.quizIndex++;
+            if (state.quizIndex < QUIZ_BANK.length) {
+                return `${feedback}\n\n---\n\n${formatQuizQuestion(state.quizIndex)}`;
+            } else {
+                state.quizActive = false;
+                renderQuickActions('main');
+                return `${feedback}\n\n---\n\n### 🎉 Kuis Selesai!\n**Skor Akhir Kamu:** **${state.quizScore} / ${QUIZ_BANK.length * 10}**\n\nLuar biasa usahamu, Sobat Coding! Mau coba menu lain? Silakan pilih menu **1 sampai 6**.`;
+            }
+        }
+
+        // ============================================================
+        // UI HELPER
+        // ============================================================
+        function appendMessage(role, text) {
             const isUser = role === 'user';
             const wrapper = document.createElement('div');
             wrapper.className = `flex ${isUser ? 'justify-end' : 'justify-start'} gap-2.5`;
@@ -425,12 +578,10 @@ Silakan pilih menu **1 sampai 6** untuk memulai petualangan codingmu:
                 bubble.textContent = text;
             } else {
                 bubble.innerHTML = marked.parse(text);
-                // Make links open in new tab
                 bubble.querySelectorAll('a').forEach(a => {
                     a.target = '_blank';
                     a.rel = 'noopener noreferrer';
                 });
-                // Add copy buttons to code blocks
                 bubble.querySelectorAll('pre').forEach(pre => {
                     const btn = document.createElement('button');
                     btn.className = 'copy-btn';
@@ -448,10 +599,10 @@ Silakan pilih menu **1 sampai 6** untuk memulai petualangan codingmu:
             wrapper.innerHTML = avatar;
             wrapper.appendChild(bubble);
             chatContainer.appendChild(wrapper);
-            if (scroll) chatContainer.scrollTop = chatContainer.scrollHeight;
+            chatContainer.scrollTop = chatContainer.scrollHeight;
         }
 
-        function showTypingIndicator() {
+        function showTyping() {
             const el = document.createElement('div');
             el.className = 'flex justify-start gap-2.5 items-center';
             el.innerHTML = `
